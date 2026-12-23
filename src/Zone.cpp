@@ -40,6 +40,10 @@ void Zone::update() {
 		moisture = moistureSensor_.read();
 		
 		if (moistureSensor_.isAtEdge(moisture)){
+
+			sensorGood_ = false;
+			goodStartMs_ = 0;
+
 			if (!sensorAtEdge_){
 				sensorAtEdge_ = true;
 				edgeStartMs_ = now;
@@ -56,6 +60,11 @@ void Zone::update() {
 		else{
 				sensorAtEdge_ = false;
 				edgeStartMs_ = 0;
+				
+				if (!sensorGood_) {
+					sensorGood_ = true;
+					goodStartMs_ = now;
+				}
 		}
 	}
 
@@ -99,6 +108,14 @@ void Zone::update() {
 
 			break;
 		case ZoneState::Fault:
+			
+			if (sensorGood_ && now - goodStartMs_ >= exitFaultMs_) {
+				state_ = ZoneState::Auto;
+
+				Serial.print(name_.c_str());
+				Serial.println(" sensor recovered, back to auto");
+			}
+			
 			
 			break;
 	}

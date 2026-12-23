@@ -26,6 +26,7 @@ void loop() {
   garden.update(); // the zone runs every iteration but the sensor inside runs every second
   btn.update(); // runs every loop iteration
   bool isPressedNow = btn.isPressed();
+
   if(isPressedNow != wasPressed){
     btn.printStatus();
     wasPressed = isPressedNow;

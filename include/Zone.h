@@ -28,6 +28,10 @@ class Zone
 		bool sensorAtEdge_ = false;
 		uint32_t edgeStartMs_ = 0;
 		uint32_t edgeFaultMs_ = 10000;
+		bool sensorGood_ = false;
+		uint32_t exitFaultMs_ = 10000;
+		uint32_t goodStartMs_ = 0;
+		
 
 
 	public:
